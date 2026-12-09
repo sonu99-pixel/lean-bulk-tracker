@@ -70,8 +70,7 @@ export function totalsFromPicks(picks: Picks): { kcal: number; protein: number }
 const fmtQty = (q: number) => (Number.isInteger(q) ? String(q) : q === 0.5 ? "½" : q === 1.5 ? "1½" : String(q));
 function pluralName(name: string, q: number): string {
   if (q <= 1 || !pluralizable(name)) return name;
-  // "egg in egg curry (with potato)" -> "eggs in egg curry (with potato)"
-  const i = name.indexOf(" ");
-  return i === -1 ? name + "s" : name.slice(0, i) + "s" + name.slice(i);
+  if (name.startsWith("egg in ")) return "eggs in " + name.slice(7);
+  return name + "s";
 }
 const pluralizable = (name: string) => /^(whole egg|egg white|banana|sweet|roti|sweet potato|egg in egg curry \(with potato\))$/.test(name);
