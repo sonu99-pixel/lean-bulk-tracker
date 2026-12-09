@@ -1,0 +1,46 @@
+import Dexie, { type Table } from "dexie";
+import type { BodyLog, DayLog, ExerciseLog, MealLog, PlanDay, RuleNote, SessionLog, Settings } from "../lib/types";
+import { DEFAULT_SETTINGS } from "../lib/types";
+import { SEED_PLAN, SEED_RULES } from "../lib/seed";
+
+export interface MetaRow { key: string; value: string }
+
+export class TrackerDB extends Dexie {
+  plan!: Table<PlanDay, number>;
+  rules!: Table<RuleNote, string>;
+  mealLogs!: Table<MealLog, number>;
+  exerciseLogs!: Table<ExerciseLog, number>;
+  sessionLogs!: Table<SessionLog, string>;
+  dayLogs!: Table<DayLog, string>;
+  bodyLogs!: Table<BodyLog, string>;
+  settings!: Table<Settings, number>;
+  meta!: Table<MetaRow, string>;
+
+  constructor(name = "lean-bulk-tracker") {
+    super(name);
+    this.version(1).stores({
+      plan: "weekday",
+      rules: "id",
+      mealLogs: "++id, date, [date+mealId]",
+      exerciseLogs: "++id, date, exerciseId, [date+exerciseId]",
+      sessionLogs: "date",
+      dayLogs: "date",
+      bodyLogs: "date",
+      settings: "id",
+      meta: "key",
+    });
+  }
+}
+
+export const db = new TrackerDB();
+
+export async function ensureSeeded(database: TrackerDB = db): Promise<void> {
+  await database.transaction("rw", database.plan, database.rules, database.settings, database.meta, async () => {
+    const seeded = await database.meta.get("seeded");
+    if (seeded) return;
+    await database.plan.bulkPut(SEED_PLAN);
+    await database.rules.bulkPut(SEED_RULES);
+    if (!(await database.settings.get(1))) await database.settings.put(DEFAULT_SETTINGS);
+    await database.meta.put({ key: "seeded", value: new Date().toISOString() });
+  });
+}
