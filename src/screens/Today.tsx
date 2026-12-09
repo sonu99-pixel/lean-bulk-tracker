@@ -245,14 +245,14 @@ function ChangedForm({ onClose, date, meal, log }: { onClose: () => void; date: 
               <button key={g} onClick={() => setGroup(g)} className={`chip whitespace-nowrap min-h-[36px] ${group === g ? "bg-accent text-onAccent" : "bg-surface2 text-muted"}`}>{g}</button>
             ))}
           </div>
-          <ul className="divide-y divide-line rounded-xl border border-line max-h-56 overflow-y-auto">
+          <ul className="divide-y divide-line rounded-xl border border-line max-h-[45vh] overflow-y-auto">
             {FOODS.filter((f) => f.group === group).map((f) => {
               const q = picks[f.id] ?? 0;
               return (
                 <li key={f.id} className="flex items-center justify-between gap-2 px-3 py-1.5">
                   <div className="min-w-0">
-                    <p className={`text-sm font-semibold truncate ${q ? "text-ink" : ""}`}>{f.qtyLabel ? `${f.name} (per 100 g ${f.qtyLabel})` : f.unit === "100g" ? `${f.name} (100 g)` : f.name}</p>
-                    <p className="text-[11px] text-muted num">{f.kcal} kcal · {f.protein} g{f.base ? ` + ${f.base.kcal} kcal once (${f.base.note})` : ""}</p>
+                    <p className={`text-sm font-semibold ${q ? "text-ink" : ""}`}>{f.qtyLabel ? f.name : f.unit === "100g" ? `${f.name} (100 g)` : f.name}</p>
+                    <p className="text-[11px] text-muted num">{f.qtyLabel ? `per 100 g ${f.qtyLabel}: ` : ""}{f.kcal} kcal · {f.protein} g{f.base ? ` + ${f.base.kcal} kcal once (${f.base.note})` : ""}</p>
                   </div>
                   <div className="flex items-center gap-1 shrink-0">
                     <button className="tap h-9 w-9 min-h-0 min-w-0 bg-surface2 font-bold" aria-label={`Less ${f.name}`} onClick={() => changePick(f, -f.step)} disabled={!q}>−</button>
