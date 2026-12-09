@@ -10,3 +10,9 @@ describe("food chart", () => {
     expect(describePicks({ egg: 3, eggwhite: 2 })).toBe("3 whole eggs, 2 egg whites");
   });
 });
+
+it("egg curry counts eggs and includes potato in kcal", () => {
+  expect(totalsFromPicks({ eggcurry: 3 })).toEqual({ kcal: 525, protein: 21 });
+  expect(describePicks({ eggcurry: 3 })).toBe("3 eggs in egg curry (with potato)");
+  expect(describePicks({ eggcurry: 1, roti: 2 })).toBe("2 rotis, 1 egg in egg curry (with potato)");
+});

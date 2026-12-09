@@ -37,6 +37,8 @@ export const FOODS: Food[] = [
   { id: "sweet", name: "sweet", unit: "count", kcal: 150, protein: 2, step: 1, group: "Fruit and extras" },
   { id: "coffee", name: "black coffee", unit: "count", kcal: 5, protein: 0, step: 1, group: "Fruit and extras" },
 
+  // Per egg, including its share of potato and oily gravy (~1 egg 75 + potato 55 + gravy/oil 45).
+  { id: "eggcurry", name: "egg in egg curry (with potato)", unit: "count", kcal: 175, protein: 7, step: 1, group: "Dishes" },
   { id: "biryani", name: "plate chicken biryani", unit: "count", kcal: 650, protein: 28, step: 0.5, group: "Dishes" },
   { id: "noodles", name: "plate chicken noodles", unit: "count", kcal: 550, protein: 20, step: 0.5, group: "Dishes" },
   { id: "canteen", name: "canteen thali (dal, 2 roti, rice, sabzi)", unit: "count", kcal: 650, protein: 20, step: 1, group: "Dishes" },
@@ -51,7 +53,7 @@ export function describePicks(picks: Picks): string {
   for (const f of FOODS) {
     const q = picks[f.id];
     if (!q) continue;
-    parts.push(f.unit === "100g" ? `${Math.round(q * 100)} g ${f.name}` : `${fmtQty(q)} ${f.name}${q > 1 && f.unit === "count" && pluralizable(f.name) ? "s" : ""}`);
+    parts.push(f.unit === "100g" ? `${Math.round(q * 100)} g ${f.name}` : `${fmtQty(q)} ${pluralName(f.name, q)}`);
   }
   return parts.join(", ");
 }
@@ -66,4 +68,10 @@ export function totalsFromPicks(picks: Picks): { kcal: number; protein: number }
   return { kcal: Math.round(kcal), protein: Math.round(protein) };
 }
 const fmtQty = (q: number) => (Number.isInteger(q) ? String(q) : q === 0.5 ? "½" : q === 1.5 ? "1½" : String(q));
-const pluralizable = (name: string) => /^(whole egg|egg white|banana|sweet|roti|sweet potato)$/.test(name);
+function pluralName(name: string, q: number): string {
+  if (q <= 1 || !pluralizable(name)) return name;
+  // "egg in egg curry (with potato)" -> "eggs in egg curry (with potato)"
+  const i = name.indexOf(" ");
+  return i === -1 ? name + "s" : name.slice(0, i) + "s" + name.slice(i);
+}
+const pluralizable = (name: string) => /^(whole egg|egg white|banana|sweet|roti|sweet potato|egg in egg curry \(with potato\))$/.test(name);
