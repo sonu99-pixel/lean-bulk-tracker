@@ -16,6 +16,8 @@ export interface PlanMeal {
   kcal: number;
   protein: number;
   note?: string;
+  // Food-chart quantities by food id; the kcal/protein above are derived from them when present.
+  picks?: Record<string, number>;
 }
 export interface PlanExercise {
   id: string;

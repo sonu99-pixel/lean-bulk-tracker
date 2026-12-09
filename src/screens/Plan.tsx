@@ -5,7 +5,8 @@ import { useToday } from "../hooks/useToday";
 import { weekdayOf, WEEKDAY_SHORT } from "../lib/dates";
 import type { PlanDay, PlanExercise, PlanMeal } from "../lib/types";
 import { Card, Field, kindTone, Segmented, Sheet } from "../components/ui";
-import { FOOD_GROUPS, FOODS } from "../lib/foods";
+import { describePicks, FOOD_GROUPS, FOODS, totalsFromPicks, type Picks } from "../lib/foods";
+import { FoodPicker } from "../components/FoodPicker";
 
 export default function Plan() {
   const todayStr = useToday();
@@ -127,8 +128,15 @@ function MealForm({ day, meal, onClose }: { day: PlanDay; meal: PlanMeal | "new"
   const open = true;
   const m: PlanMeal = meal !== "new" ? meal : { id: "", time: "", name: "", description: "", kcal: 0, protein: 0 };
   const [f, setF] = useState(m);
+  const picks = f.picks ?? {};
+  const hasPicks = Object.values(picks).some((q) => q > 0);
+  const changePicks = (next: Picks) => {
+    const t = totalsFromPicks(next);
+    setF({ ...f, picks: next, description: describePicks(next), kcal: t.kcal, protein: t.protein });
+  };
   const save = async () => {
     const row: PlanMeal = { ...f, id: f.id || newId(`${WEEKDAY_SHORT[day.weekday - 1].toLowerCase()}-meal`), kcal: Number(f.kcal) || 0, protein: Number(f.protein) || 0 };
+    if (!hasPicks) delete row.picks;
     const meals = meal === "new" ? [...day.meals, row] : day.meals.map((x) => (x.id === row.id ? row : x));
     await repo.savePlanDay({ ...day, meals });
     onClose();
@@ -146,7 +154,8 @@ function MealForm({ day, meal, onClose }: { day: PlanDay; meal: PlanMeal | "new"
           <Field label="Time"><input className="input" value={f.time} onChange={(e) => setF({ ...f, time: e.target.value })} placeholder="8:00 am" /></Field>
           <Field label="Meal"><input className="input" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} placeholder="Breakfast" /></Field>
         </div>
-        <Field label="Description"><textarea className="input" rows={3} value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} /></Field>
+        <FoodPicker picks={picks} onChange={changePicks} />
+        <Field label="Description" hint={hasPicks ? "Filled from the picks above. You can still edit it." : "Or just type the meal and the numbers below."}><textarea className="input" rows={3} value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} /></Field>
         <div className="grid grid-cols-2 gap-3">
           <Field label="Kcal"><input className="input num" inputMode="numeric" value={f.kcal} onChange={(e) => setF({ ...f, kcal: Number(e.target.value) })} /></Field>
           <Field label="Protein (g)"><input className="input num" inputMode="numeric" value={f.protein} onChange={(e) => setF({ ...f, protein: Number(e.target.value) })} /></Field>

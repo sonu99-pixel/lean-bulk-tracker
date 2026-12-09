@@ -8,7 +8,8 @@ import { addDays, dayOfMonth, diffDays, fmtLong, isFuture, weekDays, weekStart, 
 import { isRestDay, scoreDay, totals, trainingDone, type DayInput, type ScoreParts } from "../lib/scoring";
 import { fmtMin, focusWeek } from "../lib/progress";
 import type { DayKind, ExerciseLog, MealLog, MealStatus, PlanDay, PlanExercise, PlanMeal, SessionLog, SetLog, Settings } from "../lib/types";
-import { describePicks, firstQty, FOOD_GROUPS, FOODS, totalsFromPicks, type Food, type Picks } from "../lib/foods";
+import { describePicks, totalsFromPicks, type Picks } from "../lib/foods";
+import { FoodPicker } from "../components/FoodPicker";
 import { MUSCLE_GROUPS } from "../lib/muscles";
 import { Card, Check, Field, kindTone, ProgressBar, Segmented, Sheet, Stepper } from "../components/ui";
 import { cmToDisplay, displayToCm, displayToKg, kgToDisplay, lengthLabel, weightLabel } from "../lib/units";
@@ -214,20 +215,12 @@ function ChangedSheet({ open, onClose, date, meal, log }: { open: boolean; onClo
 
 function ChangedForm({ onClose, date, meal, log }: { onClose: () => void; date: string; meal: PlanMeal; log?: MealLog }) {
   const init = log?.actual ?? { description: meal.description, kcal: meal.kcal, protein: meal.protein };
-  const [picks, setPicks] = useState<Picks>(log?.actual?.picks ?? {});
+  const [picks, setPicks] = useState<Picks>(log?.actual?.picks ?? meal.picks ?? {});
   const [desc, setDesc] = useState(init.description);
   const [kcal, setKcal] = useState(String(init.kcal));
   const [protein, setProtein] = useState(String(init.protein));
-  const [group, setGroup] = useState<Food["group"]>(() => {
-    const firstId = Object.keys(log?.actual?.picks ?? {})[0];
-    return FOODS.find((f) => f.id === firstId)?.group ?? "Staples";
-  });
   const hasPicks = Object.values(picks).some((q) => q > 0);
-
-  const changePick = (f: Food, delta: number) => {
-    const cur = picks[f.id] ?? 0;
-    const next = { ...picks, [f.id]: cur === 0 && delta > 0 ? firstQty(f) : Math.max(0, Math.round((cur + delta) * 2) / 2) };
-    if (!next[f.id]) delete next[f.id];
+  const changePicks = (next: Picks) => {
     setPicks(next);
     const t = totalsFromPicks(next);
     setKcal(String(t.kcal));
@@ -241,33 +234,8 @@ function ChangedForm({ onClose, date, meal, log }: { onClose: () => void; date: 
   return (
     <Sheet open onClose={onClose} title={`What did you eat for ${meal.name.toLowerCase()}?`}>
       <div className="space-y-3">
-        <div>
-          <p className="label">Pick from the food chart</p>
-          <div className="flex gap-1 overflow-x-auto no-scrollbar pb-2 -mx-1 px-1">
-            {FOOD_GROUPS.map((g) => (
-              <button key={g} onClick={() => setGroup(g)} className={`chip whitespace-nowrap min-h-[36px] ${group === g ? "bg-accent text-onAccent" : "bg-surface2 text-muted"}`}>{g}</button>
-            ))}
-          </div>
-          <ul className="divide-y divide-line rounded-xl border border-line max-h-[45vh] overflow-y-auto">
-            {FOODS.filter((f) => f.group === group).map((f) => {
-              const q = picks[f.id] ?? 0;
-              return (
-                <li key={f.id} className="flex items-center justify-between gap-2 px-3 py-1.5">
-                  <div className="min-w-0">
-                    <p className={`text-sm font-semibold ${q ? "text-ink" : ""}`}>{f.qtyLabel ? f.name : f.unit === "100g" ? `${f.name} (100 g)` : f.name}</p>
-                    <p className="text-[11px] text-muted num">{f.qtyLabel ? `per 100 g ${f.qtyLabel}: ` : ""}{f.kcal} kcal · {f.protein} g{f.base ? ` + ${f.base.kcal} kcal once (${f.base.note})` : ""}</p>
-                  </div>
-                  <div className="flex items-center gap-1 shrink-0">
-                    <button className="tap h-9 w-9 min-h-0 min-w-0 bg-surface2 font-bold" aria-label={`Less ${f.name}`} onClick={() => changePick(f, -f.step)} disabled={!q}>−</button>
-                    <span className="num text-sm w-12 text-center">{q ? (f.unit === "100g" ? `${Math.round(q * 100)} g` : q) : "–"}</span>
-                    <button className="tap h-9 w-9 min-h-0 min-w-0 bg-accent text-onAccent font-bold" aria-label={`More ${f.name}`} onClick={() => changePick(f, f.step)}>+</button>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-        <Field label="Description" hint={hasPicks ? "Filled from your picks. You can still edit it." : "Or just type what you ate and the numbers below."}>
+        <FoodPicker picks={picks} onChange={changePicks} />
+        <Field label="Description" hint={hasPicks ? "Filled from the picks above. You can still edit it." : "Or just type what you ate and the numbers below."}>
           <input className="input" value={desc} onChange={(e) => setDesc(e.target.value)} />
         </Field>
         <div className="grid grid-cols-2 gap-3">

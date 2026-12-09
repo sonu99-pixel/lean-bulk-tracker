@@ -21,7 +21,7 @@ describe("plan edits do not alter past logs", () => {
 
     const logs = await repo.getMealLogs("2026-12-07");
     expect(logs[0].snapshot.kcal).toBe(820);
-    expect(logs[0].snapshot.protein).toBe(33);
+    expect(logs[0].snapshot.protein).toBe(34);
 
     // re-marking the same meal on the same day keeps the original snapshot too
     const updated = (await repo.getPlanDay("2026-12-07"))!.meals.find((m) => m.id === "mon-lunch")!;
@@ -99,7 +99,8 @@ describe("seed migration", () => {
     const mon = (await db.plan.get(1))!.meals.find((m) => m.id === "mon-dinner")!;
     const tue = (await db.plan.get(2))!.meals.find((m) => m.id === "tue-dinner")!;
     expect(mon.description).toMatch(/^Chicken curry/);
-    expect(mon.kcal).toBe(1110);
+    expect(mon.kcal).toBe(1108);
+    expect(mon.picks).toEqual({ chickencurry: 2.5, roti: 4, sabzi: 1, dahi: 1 });
     expect(tue.description).toBe("my own fish thing");
     await db.delete();
   });
