@@ -251,7 +251,7 @@ function ChangedForm({ onClose, date, meal, log }: { onClose: () => void; date: 
                 <li key={f.id} className="flex items-center justify-between gap-2 px-3 py-1.5">
                   <div className="min-w-0">
                     <p className={`text-sm font-semibold truncate ${q ? "text-ink" : ""}`}>{f.unit === "100g" ? `${f.name} (100 g)` : f.name}</p>
-                    <p className="text-[11px] text-muted num">{f.kcal} kcal · {f.protein} g</p>
+                    <p className="text-[11px] text-muted num">{f.kcal} kcal · {f.protein} g{f.base ? ` + ${f.base.kcal} kcal once (${f.base.note})` : ""}</p>
                   </div>
                   <div className="flex items-center gap-1 shrink-0">
                     <button className="tap h-9 w-9 min-h-0 min-w-0 bg-surface2 font-bold" aria-label={`Less ${f.name}`} onClick={() => changePick(f, -f.step)} disabled={!q}>−</button>

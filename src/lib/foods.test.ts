@@ -11,8 +11,13 @@ describe("food chart", () => {
   });
 });
 
-it("egg curry counts eggs and includes potato in kcal", () => {
-  expect(totalsFromPicks({ eggcurry: 3 })).toEqual({ kcal: 525, protein: 21 });
-  expect(describePicks({ eggcurry: 3 })).toBe("3 eggs in egg curry (with potato)");
-  expect(describePicks({ eggcurry: 1, roti: 2 })).toBe("2 rotis, 1 egg in egg curry (with potato)");
+it("egg curry: eggs scale, gravy and potato are a fixed serving", () => {
+  expect(totalsFromPicks({ eggcurry: 1 })).toEqual({ kcal: 295, protein: 10 });
+  expect(totalsFromPicks({ eggcurry: 3 })).toEqual({ kcal: 445, protein: 22 });
+  expect(describePicks({ eggcurry: 3 })).toBe("3 eggs in egg curry");
+  expect(describePicks({ eggcurry: 1, roti: 2 })).toBe("2 rotis, 1 egg in egg curry");
+});
+it("gravy serving adds a fixed amount on top of meat", () => {
+  expect(totalsFromPicks({ chicken: 1.5, gravy: 1 })).toEqual({ kcal: 248 + 120, protein: 47 + 2 });
+  expect(describePicks({ chicken: 1.5, gravy: 2 })).toBe("150 g chicken, 2 servings curry gravy (onion-tomato, oil)");
 });

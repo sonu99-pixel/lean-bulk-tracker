@@ -7,6 +7,8 @@ export interface Food {
   protein: number;   // per unit
   step: number;      // quantity step
   group: "Staples" | "Protein" | "Dairy and eggs" | "Fruit and extras" | "Dishes";
+  // Added once per dish when quantity > 0, independent of quantity (e.g. the gravy and potato of an egg curry).
+  base?: { kcal: number; protein: number; note: string };
 }
 
 export const FOODS: Food[] = [
@@ -37,8 +39,10 @@ export const FOODS: Food[] = [
   { id: "sweet", name: "sweet", unit: "count", kcal: 150, protein: 2, step: 1, group: "Fruit and extras" },
   { id: "coffee", name: "black coffee", unit: "count", kcal: 5, protein: 0, step: 1, group: "Fruit and extras" },
 
-  // Per egg, including its share of potato and oily gravy (~1 egg 75 + potato 55 + gravy/oil 45).
-  { id: "eggcurry", name: "egg in egg curry (with potato)", unit: "count", kcal: 175, protein: 7, step: 1, group: "Dishes" },
+  // Eggs scale; the gravy and potato are a fixed serving: ~¾ medium potato (100 kcal, 2 g) + onion-tomato gravy with ~1 tbsp oil (120 kcal, 2 g).
+  { id: "eggcurry", name: "egg in egg curry", unit: "count", kcal: 75, protein: 6, step: 1, group: "Dishes", base: { kcal: 220, protein: 4, note: "gravy + ¾ potato" } },
+  // For chicken, fish or mutton cooked in a curry: add one of these on top of the meat weight.
+  { id: "gravy", name: "serving curry gravy (onion-tomato, oil)", unit: "count", kcal: 120, protein: 2, step: 1, group: "Dishes" },
   { id: "biryani", name: "plate chicken biryani", unit: "count", kcal: 650, protein: 28, step: 0.5, group: "Dishes" },
   { id: "noodles", name: "plate chicken noodles", unit: "count", kcal: 550, protein: 20, step: 0.5, group: "Dishes" },
   { id: "canteen", name: "canteen thali (dal, 2 roti, rice, sabzi)", unit: "count", kcal: 650, protein: 20, step: 1, group: "Dishes" },
@@ -62,8 +66,8 @@ export function totalsFromPicks(picks: Picks): { kcal: number; protein: number }
   for (const f of FOODS) {
     const q = picks[f.id];
     if (!q) continue;
-    kcal += f.kcal * q;
-    protein += f.protein * q;
+    kcal += f.kcal * q + (f.base?.kcal ?? 0);
+    protein += f.protein * q + (f.base?.protein ?? 0);
   }
   return { kcal: Math.round(kcal), protein: Math.round(protein) };
 }
@@ -71,6 +75,7 @@ const fmtQty = (q: number) => (Number.isInteger(q) ? String(q) : q === 0.5 ? "½
 function pluralName(name: string, q: number): string {
   if (q <= 1 || !pluralizable(name)) return name;
   if (name.startsWith("egg in ")) return "eggs in " + name.slice(7);
+  if (name.startsWith("serving ")) return "servings " + name.slice(8);
   return name + "s";
 }
-const pluralizable = (name: string) => /^(whole egg|egg white|banana|sweet|roti|sweet potato|egg in egg curry \(with potato\))$/.test(name);
+const pluralizable = (name: string) => /^(whole egg|egg white|banana|sweet|roti|sweet potato|egg in egg curry|serving curry gravy \(onion-tomato, oil\))$/.test(name);
