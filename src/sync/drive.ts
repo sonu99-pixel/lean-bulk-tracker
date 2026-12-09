@@ -54,7 +54,7 @@ export async function getAccessToken(interactive: boolean): Promise<string> {
     const client = window.google.accounts.oauth2.initTokenClient({
       client_id: CLIENT_ID,
       scope: SCOPES,
-      prompt: interactive ? "consent" : "",
+      prompt: interactive ? "select_account consent" : "",
       ...(storedUser()?.email && !interactive ? { login_hint: storedUser()!.email } : {}),
       callback: (r: { access_token?: string; expires_in?: number; error?: string; scope?: string }) => {
         if (r.error || !r.access_token) return rej(new Error(r.error === "interaction_required" || !interactive ? "Sign in again to sync." : `Google sign-in failed: ${r.error}`));
