@@ -214,11 +214,14 @@ function ChangedSheet({ open, onClose, date, meal, log }: { open: boolean; onClo
 
 function ChangedForm({ onClose, date, meal, log }: { onClose: () => void; date: string; meal: PlanMeal; log?: MealLog }) {
   const init = log?.actual ?? { description: meal.description, kcal: meal.kcal, protein: meal.protein };
-  const [picks, setPicks] = useState<Picks>({});
+  const [picks, setPicks] = useState<Picks>(log?.actual?.picks ?? {});
   const [desc, setDesc] = useState(init.description);
   const [kcal, setKcal] = useState(String(init.kcal));
   const [protein, setProtein] = useState(String(init.protein));
-  const [group, setGroup] = useState<Food["group"]>("Staples");
+  const [group, setGroup] = useState<Food["group"]>(() => {
+    const firstId = Object.keys(log?.actual?.picks ?? {})[0];
+    return FOODS.find((f) => f.id === firstId)?.group ?? "Staples";
+  });
   const hasPicks = Object.values(picks).some((q) => q > 0);
 
   const changePick = (f: Food, delta: number) => {
@@ -232,7 +235,7 @@ function ChangedForm({ onClose, date, meal, log }: { onClose: () => void; date: 
     setDesc(describePicks(next));
   };
   const save = async () => {
-    await repo.setMealStatus(date, meal, "changed", { description: desc.trim() || meal.description, kcal: Number(kcal) || 0, protein: Number(protein) || 0 });
+    await repo.setMealStatus(date, meal, "changed", { description: desc.trim() || meal.description, kcal: Number(kcal) || 0, protein: Number(protein) || 0, ...(hasPicks ? { picks } : {}) });
     onClose();
   };
   return (

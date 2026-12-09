@@ -104,3 +104,17 @@ describe("seed migration", () => {
     await db.delete();
   });
 });
+
+describe("meal picks", () => {
+  it("stores the food-chart picks with a changed meal so they can be reopened", async () => {
+    const { TrackerDB } = await import("./db");
+    const { makeRepo } = await import("./repo");
+    const db = new TrackerDB("picks-test");
+    const r = makeRepo(db);
+    const meal = { id: "m1", time: "7 pm", name: "Dinner", description: "x", kcal: 100, protein: 10 };
+    await r.setMealStatus("2026-12-09", meal, "changed", { description: "2 rotis", kcal: 200, protein: 6, picks: { roti: 2 } });
+    const logs = await r.getMealLogs("2026-12-09");
+    expect(logs[0].actual?.picks).toEqual({ roti: 2 });
+    await db.delete();
+  });
+});

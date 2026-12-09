@@ -47,7 +47,8 @@ export interface MealLog extends Synced {
   mealId: string;
   status: MealStatus;
   snapshot: MealSnapshot;
-  actual?: { description: string; kcal: number; protein: number };
+  // picks: food-chart quantities by food id, kept so the sheet can be reopened and adjusted.
+  actual?: { description: string; kcal: number; protein: number; picks?: Record<string, number> };
 }
 
 export interface SetLog {
