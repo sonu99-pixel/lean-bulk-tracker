@@ -99,7 +99,7 @@ describe("seed migration", () => {
     const mon = (await db.plan.get(1))!.meals.find((m) => m.id === "mon-dinner")!;
     const tue = (await db.plan.get(2))!.meals.find((m) => m.id === "tue-dinner")!;
     expect(mon.description).toMatch(/^Chicken curry/);
-    expect(mon.kcal).toBe(1000);
+    expect(mon.kcal).toBe(1110);
     expect(tue.description).toBe("my own fish thing");
     await db.delete();
   });

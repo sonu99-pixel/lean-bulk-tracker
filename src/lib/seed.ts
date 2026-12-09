@@ -17,7 +17,7 @@ export const SEED_PLAN: PlanDay[] = [
       meal("mon-bf", "8:00 am", "Breakfast", "2 whole eggs as bhurji, 2 slices brown bread, 1 banana, 1 spoon seeds", 465, 21),
       meal("mon-lunch", "1:00 pm", "Lunch", "Canteen: 2 eggs, dal, 2 roti, 1 cup rice, sabzi (skip the sweet on most days)", 820, 33),
       MILK("mon"),
-      meal("mon-dinner", "7:30 pm", "Dinner", "Chicken curry (250 g chicken with bone), 4 roti, sabzi, 1 bowl dahi", 1000, 58),
+      meal("mon-dinner", "7:30 pm", "Dinner", "Chicken curry (250 g chicken with bone), 4 roti, sabzi, 1 bowl dahi", 1110, 62),
     ],
     exercises: [
       ex("mon-1", "Machine chest press", 3, "8-12"),
@@ -35,7 +35,7 @@ export const SEED_PLAN: PlanDay[] = [
       meal("tue-bf", "8:00 am", "Breakfast", "3 whole eggs and 2 whites as omelette, 2 slices brown bread, 1 banana, 1 spoon seeds", 569, 34),
       meal("tue-lunch", "1:00 pm", "Lunch", "Canteen: dal (take a second bowl), 2 roti, 1 cup rice, sabzi. No eggs today", 760, 24),
       MILK("tue"),
-      meal("tue-dinner", "7:30 pm", "Dinner", "Fish curry (200 g fish), 2 roti, ½ cup rice, sabzi, 1 bowl dahi", 830, 48),
+      meal("tue-dinner", "7:30 pm", "Dinner", "Fish curry (200 g fish), 2 roti, ½ cup rice, sabzi, 1 bowl dahi", 880, 49),
     ],
     exercises: [
       ex("tue-1", "Leg press or goblet squat", 4, "8-10"),
@@ -53,7 +53,7 @@ export const SEED_PLAN: PlanDay[] = [
       meal("wed-bf", "8:00 am", "Breakfast", "2 whole eggs as bhurji, 2 slices brown bread, 1 banana, 1 spoon seeds", 465, 21),
       meal("wed-lunch", "1:00 pm", "Lunch", "Canteen: chicken biryani and egg, cucumber and onion salad (keep rice moderate)", 800, 36),
       MILK("wed"),
-      meal("wed-dinner", "7:30 pm", "Dinner", "Fish curry (200 g fish), 2 roti, big salad, sabzi, 1 bowl dahi", 770, 47),
+      meal("wed-dinner", "7:30 pm", "Dinner", "Fish curry (200 g fish), 2 roti, big salad, sabzi, 1 bowl dahi", 820, 48),
     ],
     exercises: [
       ex("wed-1", "Easy laps", 1, "30 to 40 min"),
@@ -68,7 +68,7 @@ export const SEED_PLAN: PlanDay[] = [
       meal("thu-bf", "8:00 am", "Breakfast", "3 whole eggs and 2 whites as omelette, 2 slices brown bread, 1 banana, 1 spoon seeds", 569, 34),
       meal("thu-lunch", "1:00 pm", "Lunch", "Canteen: dal, 2 roti, 1 cup rice, sabzi, 2 small paneer pieces. No eggs today", 800, 30),
       MILK("thu"),
-      meal("thu-dinner", "7:30 pm", "Dinner", "Fish curry (200 g fish), 2 roti, ½ cup rice, sabzi, 1 bowl dahi", 830, 48),
+      meal("thu-dinner", "7:30 pm", "Dinner", "Fish curry (200 g fish), 2 roti, ½ cup rice, sabzi, 1 bowl dahi", 880, 49),
     ],
     exercises: [
       ex("thu-1", "Incline press (dumbbell or machine)", 3, "10"),
@@ -86,7 +86,7 @@ export const SEED_PLAN: PlanDay[] = [
       meal("fri-bf", "8:00 am", "Breakfast", "3 whole eggs as bhurji, 2 slices brown bread, 1 banana, 1 spoon seeds", 535, 27),
       meal("fri-lunch", "1:00 pm", "Lunch", "Canteen: dal, 2 roti, 1 cup rice, sabzi, 2 small chicken pieces (skip the sweet on most days)", 840, 36),
       MILK("fri"),
-      meal("fri-dinner", "7:30 pm", "Dinner", "Chicken curry (250 g chicken with bone), 4 roti, sabzi, 1 bowl dahi", 1000, 58),
+      meal("fri-dinner", "7:30 pm", "Dinner", "Chicken curry (250 g chicken with bone), 4 roti, sabzi, 1 bowl dahi", 1110, 62),
     ],
     exercises: [
       ex("fri-1", "Leg press or squat", 3, "10"),
@@ -102,7 +102,7 @@ export const SEED_PLAN: PlanDay[] = [
     meals: [
       meal("sat-bf", "8:30 am", "Breakfast", "3 whole eggs, 1 roti, 150 g dahi, 1 banana, 1 spoon seeds", 565, 29),
       meal("sat-lunch", "1:30 pm", "Lunch", "Chicken biryani in a moderate portion, with raita or salad", 750, 34),
-      meal("sat-dinner", "7:30 pm", "Dinner", "Fish curry (200 g fish), 1 cup rice, 1 roti, sabzi, 1 bowl dahi", 830, 47),
+      meal("sat-dinner", "7:30 pm", "Dinner", "Fish curry (200 g fish), 1 cup rice, 1 roti, sabzi, 1 bowl dahi", 880, 48),
     ],
     exercises: [
       ex("sat-1", "Easy walk (optional)", 1, "30 min"),
@@ -115,8 +115,8 @@ export const SEED_PLAN: PlanDay[] = [
     meals: [
       meal("sun-pre", "6:00 am", "Before you start", "1 banana and water", 105, 1),
       meal("sun-bf", "8:30 am", "Breakfast", "3 whole eggs as bhurji, 2 slices brown bread, 1 banana, 150 g dahi", 565, 30),
-      meal("sun-lunch", "1:30 pm", "Lunch", "Dal, 1 cup rice, 1 roti, sabzi, and fish curry (200 g fish) or chicken curry", 880, 51),
-      meal("sun-dinner", "7:30 pm", "Dinner", "Chicken curry (200 g chicken with bone), 3 roti, sabzi, 1 bowl dahi (replaces the usual chicken noodles)", 860, 48),
+      meal("sun-lunch", "1:30 pm", "Lunch", "Dal, 1 cup rice, 1 roti, sabzi, and fish curry (200 g fish) or chicken curry", 930, 52),
+      meal("sun-dinner", "7:30 pm", "Dinner", "Chicken curry (200 g chicken with bone), 3 roti, sabzi, 1 bowl dahi (replaces the usual chicken noodles)", 960, 51),
     ],
     exercises: [
       ex("sun-1", "Football or easy run", 1, "90 min / 30 to 40 min"),
@@ -135,13 +135,13 @@ export const SEED_RULES: RuleNote[] = [
 ];
 
 /** Meals whose text changed after first release. Applied once to plans that still hold the old wording (see ensureSeeded). */
-export const SEED_MEAL_UPDATES: { id: string; from: string; to: PlanMeal }[] = [
-  { id: "mon-dinner", from: "200 to 250 g chicken, 4 roti, sabzi, 1 bowl dahi", to: meal("mon-dinner", "7:30 pm", "Dinner", "Chicken curry (250 g chicken with bone), 4 roti, sabzi, 1 bowl dahi", 1000, 58) },
-  { id: "tue-dinner", from: "200 g fish, 2 roti, ½ cup rice, sabzi, 1 bowl dahi", to: meal("tue-dinner", "7:30 pm", "Dinner", "Fish curry (200 g fish), 2 roti, ½ cup rice, sabzi, 1 bowl dahi", 830, 48) },
-  { id: "wed-dinner", from: "200 g fish, 2 roti, big salad, sabzi, 1 bowl dahi", to: meal("wed-dinner", "7:30 pm", "Dinner", "Fish curry (200 g fish), 2 roti, big salad, sabzi, 1 bowl dahi", 770, 47) },
-  { id: "thu-dinner", from: "200 g fish, 2 roti, ½ cup rice, sabzi, 1 bowl dahi", to: meal("thu-dinner", "7:30 pm", "Dinner", "Fish curry (200 g fish), 2 roti, ½ cup rice, sabzi, 1 bowl dahi", 830, 48) },
-  { id: "fri-dinner", from: "200 to 250 g chicken, 4 roti, sabzi, 1 bowl dahi", to: meal("fri-dinner", "7:30 pm", "Dinner", "Chicken curry (250 g chicken with bone), 4 roti, sabzi, 1 bowl dahi", 1000, 58) },
-  { id: "sat-dinner", from: "200 g fish, 1 cup rice, 1 roti, sabzi, 1 bowl dahi", to: meal("sat-dinner", "7:30 pm", "Dinner", "Fish curry (200 g fish), 1 cup rice, 1 roti, sabzi, 1 bowl dahi", 830, 47) },
-  { id: "sun-lunch", from: "Dal, rice, 1 roti, sabzi, and fish or chicken", to: meal("sun-lunch", "1:30 pm", "Lunch", "Dal, 1 cup rice, 1 roti, sabzi, and fish curry (200 g fish) or chicken curry", 880, 51) },
-  { id: "sun-dinner", from: "200 g chicken, 3 roti, sabzi, 1 bowl dahi (replaces the usual chicken noodles)", to: meal("sun-dinner", "7:30 pm", "Dinner", "Chicken curry (200 g chicken with bone), 3 roti, sabzi, 1 bowl dahi (replaces the usual chicken noodles)", 860, 48) },
+export const SEED_MEAL_UPDATES: { id: string; from: string[]; to: PlanMeal }[] = [
+  { id: "mon-dinner", from: ["200 to 250 g chicken, 4 roti, sabzi, 1 bowl dahi", "Chicken curry (250 g chicken with bone), 4 roti, sabzi, 1 bowl dahi"], to: meal("mon-dinner", "7:30 pm", "Dinner", "Chicken curry (250 g chicken with bone), 4 roti, sabzi, 1 bowl dahi", 1110, 62) },
+  { id: "tue-dinner", from: ["200 g fish, 2 roti, ½ cup rice, sabzi, 1 bowl dahi", "Fish curry (200 g fish), 2 roti, ½ cup rice, sabzi, 1 bowl dahi"], to: meal("tue-dinner", "7:30 pm", "Dinner", "Fish curry (200 g fish), 2 roti, ½ cup rice, sabzi, 1 bowl dahi", 880, 49) },
+  { id: "wed-dinner", from: ["200 g fish, 2 roti, big salad, sabzi, 1 bowl dahi", "Fish curry (200 g fish), 2 roti, big salad, sabzi, 1 bowl dahi"], to: meal("wed-dinner", "7:30 pm", "Dinner", "Fish curry (200 g fish), 2 roti, big salad, sabzi, 1 bowl dahi", 820, 48) },
+  { id: "thu-dinner", from: ["200 g fish, 2 roti, ½ cup rice, sabzi, 1 bowl dahi", "Fish curry (200 g fish), 2 roti, ½ cup rice, sabzi, 1 bowl dahi"], to: meal("thu-dinner", "7:30 pm", "Dinner", "Fish curry (200 g fish), 2 roti, ½ cup rice, sabzi, 1 bowl dahi", 880, 49) },
+  { id: "fri-dinner", from: ["200 to 250 g chicken, 4 roti, sabzi, 1 bowl dahi", "Chicken curry (250 g chicken with bone), 4 roti, sabzi, 1 bowl dahi"], to: meal("fri-dinner", "7:30 pm", "Dinner", "Chicken curry (250 g chicken with bone), 4 roti, sabzi, 1 bowl dahi", 1110, 62) },
+  { id: "sat-dinner", from: ["200 g fish, 1 cup rice, 1 roti, sabzi, 1 bowl dahi", "Fish curry (200 g fish), 1 cup rice, 1 roti, sabzi, 1 bowl dahi"], to: meal("sat-dinner", "7:30 pm", "Dinner", "Fish curry (200 g fish), 1 cup rice, 1 roti, sabzi, 1 bowl dahi", 880, 48) },
+  { id: "sun-lunch", from: ["Dal, rice, 1 roti, sabzi, and fish or chicken", "Dal, 1 cup rice, 1 roti, sabzi, and fish curry (200 g fish) or chicken curry"], to: meal("sun-lunch", "1:30 pm", "Lunch", "Dal, 1 cup rice, 1 roti, sabzi, and fish curry (200 g fish) or chicken curry", 930, 52) },
+  { id: "sun-dinner", from: ["200 g chicken, 3 roti, sabzi, 1 bowl dahi (replaces the usual chicken noodles)", "Chicken curry (200 g chicken with bone), 3 roti, sabzi, 1 bowl dahi (replaces the usual chicken noodles)"], to: meal("sun-dinner", "7:30 pm", "Dinner", "Chicken curry (200 g chicken with bone), 3 roti, sabzi, 1 bowl dahi (replaces the usual chicken noodles)", 960, 51) },
 ];

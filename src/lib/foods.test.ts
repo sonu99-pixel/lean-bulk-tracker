@@ -20,8 +20,8 @@ it("egg curry: eggs scale, gravy and potato are a fixed serving", () => {
 it("meat curries: weight is bone-in meat, gravy is fixed, default portions apply", () => {
   expect(firstQty(FOODS.find((f) => f.id === "chickencurry")!)).toBe(2.5);
   expect(firstQty(FOODS.find((f) => f.id === "roti")!)).toBe(1);
-  expect(totalsFromPicks({ chickencurry: 2.5 })).toEqual({ kcal: 200 + 180, protein: 35 + 3 });
-  expect(totalsFromPicks({ muttoncurry: 2 })).toEqual({ kcal: 180 + 200, protein: 28 + 3 });
-  expect(totalsFromPicks({ fishcurry: 2 })).toEqual({ kcal: 160 + 150, protein: 30 + 2 });
+  expect(totalsFromPicks({ chickencurry: 2.5 })).toEqual({ kcal: 488, protein: 42 });
+  expect(totalsFromPicks({ muttoncurry: 2 })).toEqual({ kcal: 200 + 280, protein: 28 + 4 });
+  expect(totalsFromPicks({ fishcurry: 2 })).toEqual({ kcal: 160 + 200, protein: 30 + 3 });
   expect(describePicks({ chickencurry: 2.5, roti: 4 })).toBe("4 rotis, chicken curry (250 g chicken with bone)");
 });
