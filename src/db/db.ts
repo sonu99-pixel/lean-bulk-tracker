@@ -44,7 +44,7 @@ export async function ensureSeeded(database: TrackerDB = db): Promise<void> {
       await database.meta.put({ key: "seeded", value: new Date().toISOString() });
     }
     // Rewrite seed meals the user has not edited (same wording as the old seed) to the current wording.
-    const migKey = "plan-meals-v4";
+    const migKey = "plan-meals-v5";
     if (!(await database.meta.get(migKey))) {
       for (const day of await database.plan.toArray()) {
         let changed = false;

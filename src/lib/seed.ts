@@ -70,7 +70,7 @@ export const SEED_PLAN: PlanDay[] = [
     meals: [
       PREGYM("thu"),
       meal("thu-bf", "8:00 am", "Breakfast", "3 whole eggs and 2 whites as omelette, 2 slices brown bread, 1 banana, 1 spoon seeds", 569, 34, { egg: 3, eggwhite: 2, bread: 2, banana: 1, seeds: 1 }),
-      meal("thu-lunch", "1:00 pm", "Lunch", "Canteen: dal, 2 roti, 1 cup rice, sabzi, 2 small paneer pieces. No eggs today", 800, 30, { dal: 1, roti: 2, rice: 1, sabzi: 1, paneer: 0.5 }),
+      meal("thu-lunch", "1:00 pm", "Lunch", "Canteen: dal, 2 roti, 1 cup rice, sabzi, 2 small paneer pieces (about 30 g). No eggs today", 800, 30, { dal: 1, roti: 2, rice: 1, sabzi: 1, paneer: 0.3 }),
       MILK("thu"),
       meal("thu-dinner", "7:30 pm", "Dinner", "Fish curry (200 g fish), 2 roti, ½ cup rice, sabzi, 1 bowl dahi", 880, 49, { fishcurry: 2, roti: 2, rice: 0.5, sabzi: 1, dahi: 1 }),
     ],
@@ -88,7 +88,7 @@ export const SEED_PLAN: PlanDay[] = [
     meals: [
       PREGYM("fri"),
       meal("fri-bf", "8:00 am", "Breakfast", "3 whole eggs as bhurji, 2 slices brown bread, 1 banana, 1 spoon seeds", 535, 27, { egg: 3, bread: 2, banana: 1, seeds: 1 }),
-      meal("fri-lunch", "1:00 pm", "Lunch", "Canteen: dal, 2 roti, 1 cup rice, sabzi, 2 small chicken pieces (skip the sweet on most days)", 840, 36, { dal: 1, roti: 2, rice: 1, sabzi: 1, chicken: 0.5 }),
+      meal("fri-lunch", "1:00 pm", "Lunch", "Canteen: dal, 2 roti, 1 cup rice, sabzi, 2 small chicken pieces (about 30 g; skip the sweet on most days)", 840, 36, { dal: 1, roti: 2, rice: 1, sabzi: 1, chicken: 0.3 }),
       MILK("fri"),
       meal("fri-dinner", "7:30 pm", "Dinner", "Chicken curry (250 g chicken with bone), 4 roti, sabzi, 1 bowl dahi", 1110, 62, { chickencurry: 2.5, roti: 4, sabzi: 1, dahi: 1 }),
     ],
@@ -147,6 +147,8 @@ const LEGACY_DESCRIPTIONS: Record<string, string[]> = {
   "wed-dinner": ["200 g fish, 2 roti, big salad, sabzi, 1 bowl dahi"],
   "sat-dinner": ["200 g fish, 1 cup rice, 1 roti, sabzi, 1 bowl dahi"],
   "sun-lunch": ["Dal, rice, 1 roti, sabzi, and fish or chicken"],
+  "thu-lunch": ["Canteen: dal, 2 roti, 1 cup rice, sabzi, 2 small paneer pieces. No eggs today"],
+  "fri-lunch": ["Canteen: dal, 2 roti, 1 cup rice, sabzi, 2 small chicken pieces (skip the sweet on most days)"],
   "sun-dinner": ["200 g chicken, 3 roti, sabzi, 1 bowl dahi (replaces the usual chicken noodles)"],
 };
 
