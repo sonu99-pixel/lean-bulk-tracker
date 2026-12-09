@@ -86,3 +86,21 @@ describe("tombstones", () => {
     expect((await repo.logsInRange("2026-12-07", "2026-12-07")).sessions).toEqual([]);
   });
 });
+
+describe("seed migration", () => {
+  it("rewrites unedited old seed meals to curry wording, leaves edited ones alone", async () => {
+    const { TrackerDB, ensureSeeded } = await import("./db");
+    const { SEED_PLAN } = await import("../lib/seed");
+    const db = new TrackerDB("mig-test");
+    const old = SEED_PLAN.map((d) => ({ ...d, meals: d.meals.map((m) => (m.id === "mon-dinner" ? { ...m, description: "200 to 250 g chicken, 4 roti, sabzi, 1 bowl dahi", kcal: 850, protein: 64 } : m.id === "tue-dinner" ? { ...m, description: "my own fish thing", kcal: 500, protein: 40 } : m)) }));
+    await db.plan.bulkPut(old);
+    await db.meta.put({ key: "seeded", value: "x" });
+    await ensureSeeded(db);
+    const mon = (await db.plan.get(1))!.meals.find((m) => m.id === "mon-dinner")!;
+    const tue = (await db.plan.get(2))!.meals.find((m) => m.id === "tue-dinner")!;
+    expect(mon.description).toMatch(/^Chicken curry/);
+    expect(mon.kcal).toBe(1000);
+    expect(tue.description).toBe("my own fish thing");
+    await db.delete();
+  });
+});

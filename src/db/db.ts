@@ -1,7 +1,7 @@
 import Dexie, { type Table } from "dexie";
 import type { BodyLog, DayLog, ExerciseLog, MealLog, PlanDay, RuleNote, SessionLog, Settings } from "../lib/types";
 import { DEFAULT_SETTINGS } from "../lib/types";
-import { SEED_PLAN, SEED_RULES } from "../lib/seed";
+import { SEED_MEAL_UPDATES, SEED_PLAN, SEED_RULES } from "../lib/seed";
 
 export interface MetaRow { key: string; value: string }
 
@@ -37,10 +37,26 @@ export const db = new TrackerDB();
 export async function ensureSeeded(database: TrackerDB = db): Promise<void> {
   await database.transaction("rw", database.plan, database.rules, database.settings, database.meta, async () => {
     const seeded = await database.meta.get("seeded");
-    if (seeded) return;
-    await database.plan.bulkPut(SEED_PLAN);
-    await database.rules.bulkPut(SEED_RULES);
-    if (!(await database.settings.get(1))) await database.settings.put(DEFAULT_SETTINGS);
-    await database.meta.put({ key: "seeded", value: new Date().toISOString() });
+    if (!seeded) {
+      await database.plan.bulkPut(SEED_PLAN);
+      await database.rules.bulkPut(SEED_RULES);
+      if (!(await database.settings.get(1))) await database.settings.put(DEFAULT_SETTINGS);
+      await database.meta.put({ key: "seeded", value: new Date().toISOString() });
+    }
+    // Rewrite seed meals the user has not edited (same wording as the old seed) to the current wording.
+    const migKey = "plan-meals-v2";
+    if (!(await database.meta.get(migKey))) {
+      for (const day of await database.plan.toArray()) {
+        let changed = false;
+        const meals = day.meals.map((m) => {
+          const u = SEED_MEAL_UPDATES.find((x) => x.id === m.id && x.from === m.description);
+          if (!u) return m;
+          changed = true;
+          return { ...m, ...u.to };
+        });
+        if (changed) await database.plan.put({ ...day, meals, updatedAt: Date.now(), deleted: false });
+      }
+      await database.meta.put({ key: migKey, value: new Date().toISOString() });
+    }
   });
 }

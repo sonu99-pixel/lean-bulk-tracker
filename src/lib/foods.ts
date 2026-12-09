@@ -9,6 +9,10 @@ export interface Food {
   group: "Staples" | "Protein" | "Dairy and eggs" | "Fruit and extras" | "Dishes";
   // Added once per dish when quantity > 0, independent of quantity (e.g. the gravy and potato of an egg curry).
   base?: { kcal: number; protein: number; note: string };
+  // First tap jumps to this quantity instead of one step (e.g. 2.5 = 250 g).
+  defaultQty?: number;
+  // For "100g" dishes: what the weight refers to, e.g. "chicken with bone".
+  qtyLabel?: string;
 }
 
 export const FOODS: Food[] = [
@@ -41,8 +45,14 @@ export const FOODS: Food[] = [
 
   // Eggs scale; the gravy and potato are a fixed serving: ~¾ medium potato (100 kcal, 2 g) + onion-tomato gravy with ~1 tbsp oil (120 kcal, 2 g).
   { id: "eggcurry", name: "egg in egg curry", unit: "count", kcal: 75, protein: 6, step: 1, group: "Dishes", base: { kcal: 220, protein: 4, note: "gravy + ¾ potato" } },
-  // For chicken, fish or mutton cooked in a curry: add one of these on top of the meat weight.
-  { id: "gravy", name: "serving curry gravy (onion-tomato, oil)", unit: "count", kcal: 120, protein: 2, step: 1, group: "Dishes" },
+  // Curries: the weight is the raw meat as bought (with bone), so the per-100 g value already discounts bone.
+  // The gravy (onion, tomato, spices, oil) is a fixed serving added once.
+  // Chicken: ~65% edible meat per 100 g bone-in; raw chicken meat ~120 kcal, 21 g protein per 100 g.
+  { id: "chickencurry", name: "chicken curry", unit: "100g", kcal: 80, protein: 14, step: 0.5, defaultQty: 2.5, qtyLabel: "chicken with bone", group: "Dishes", base: { kcal: 180, protein: 3, note: "gravy" } },
+  // Mutton (goat): ~70% edible meat per 100 g bone-in; raw goat ~125 kcal, 20 g protein per 100 g. Heavier gravy.
+  { id: "muttoncurry", name: "mutton curry", unit: "100g", kcal: 90, protein: 14, step: 0.5, defaultQty: 2, qtyLabel: "mutton with bone", group: "Dishes", base: { kcal: 200, protein: 3, note: "gravy" } },
+  // Fish (rohu or similar steaks): ~75% edible after bones; raw rohu ~100 kcal, 19 g protein per 100 g. Gravy includes the oil for frying the pieces.
+  { id: "fishcurry", name: "fish curry", unit: "100g", kcal: 80, protein: 15, step: 0.5, defaultQty: 2, qtyLabel: "fish with bone", group: "Dishes", base: { kcal: 150, protein: 2, note: "gravy, frying oil" } },
   { id: "biryani", name: "plate chicken biryani", unit: "count", kcal: 650, protein: 28, step: 0.5, group: "Dishes" },
   { id: "noodles", name: "plate chicken noodles", unit: "count", kcal: 550, protein: 20, step: 0.5, group: "Dishes" },
   { id: "canteen", name: "canteen thali (dal, 2 roti, rice, sabzi)", unit: "count", kcal: 650, protein: 20, step: 1, group: "Dishes" },
@@ -57,7 +67,8 @@ export function describePicks(picks: Picks): string {
   for (const f of FOODS) {
     const q = picks[f.id];
     if (!q) continue;
-    parts.push(f.unit === "100g" ? `${Math.round(q * 100)} g ${f.name}` : `${fmtQty(q)} ${pluralName(f.name, q)}`);
+    const grams = `${Math.round(q * 100)} g`;
+    parts.push(f.qtyLabel ? `${f.name} (${grams} ${f.qtyLabel})` : f.unit === "100g" ? `${grams} ${f.name}` : `${fmtQty(q)} ${pluralName(f.name, q)}`);
   }
   return parts.join(", ");
 }
@@ -75,7 +86,11 @@ const fmtQty = (q: number) => (Number.isInteger(q) ? String(q) : q === 0.5 ? "½
 function pluralName(name: string, q: number): string {
   if (q <= 1 || !pluralizable(name)) return name;
   if (name.startsWith("egg in ")) return "eggs in " + name.slice(7);
-  if (name.startsWith("serving ")) return "servings " + name.slice(8);
   return name + "s";
 }
-const pluralizable = (name: string) => /^(whole egg|egg white|banana|sweet|roti|sweet potato|egg in egg curry|serving curry gravy \(onion-tomato, oil\))$/.test(name);
+const pluralizable = (name: string) => /^(whole egg|egg white|banana|sweet|roti|sweet potato|egg in egg curry)$/.test(name);
+
+/** Quantity after tapping "+" from zero: the dish's usual portion if it has one, else one step. */
+export function firstQty(f: Food): number {
+  return f.defaultQty ?? f.step;
+}

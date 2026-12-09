@@ -103,7 +103,7 @@ export default function Plan() {
             <summary className="cursor-pointer list-none font-semibold min-h-[44px] flex items-center justify-between">{g}<span className="text-muted group-open:rotate-180 transition-transform" aria-hidden>⌄</span></summary>
             <ul className="pb-2 text-sm">
               {FOODS.filter((f) => f.group === g).map((f) => (
-                <li key={f.id} className="flex justify-between py-1"><span>{f.unit === "100g" ? `${f.name}, 100 g` : `1 ${f.name}`}</span><span className="num text-muted">{f.kcal} kcal · {f.protein} g{f.base ? ` + ${f.base.kcal} once (${f.base.note})` : ""}</span></li>
+                <li key={f.id} className="flex justify-between py-1"><span>{f.qtyLabel ? `${f.name}, per 100 g ${f.qtyLabel}` : f.unit === "100g" ? `${f.name}, 100 g` : `1 ${f.name}`}</span><span className="num text-muted">{f.kcal} kcal · {f.protein} g{f.base ? ` + ${f.base.kcal} once (${f.base.note})` : ""}</span></li>
               ))}
             </ul>
           </details>

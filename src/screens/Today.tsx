@@ -8,7 +8,7 @@ import { addDays, dayOfMonth, diffDays, fmtLong, isFuture, weekDays, weekStart, 
 import { isRestDay, scoreDay, totals, trainingDone, type DayInput, type ScoreParts } from "../lib/scoring";
 import { fmtMin, focusWeek } from "../lib/progress";
 import type { DayKind, ExerciseLog, MealLog, MealStatus, PlanDay, PlanExercise, PlanMeal, SessionLog, SetLog, Settings } from "../lib/types";
-import { describePicks, FOOD_GROUPS, FOODS, totalsFromPicks, type Food, type Picks } from "../lib/foods";
+import { describePicks, firstQty, FOOD_GROUPS, FOODS, totalsFromPicks, type Food, type Picks } from "../lib/foods";
 import { MUSCLE_GROUPS } from "../lib/muscles";
 import { Card, Check, Field, kindTone, ProgressBar, Segmented, Sheet, Stepper } from "../components/ui";
 import { cmToDisplay, displayToCm, displayToKg, kgToDisplay, lengthLabel, weightLabel } from "../lib/units";
@@ -222,7 +222,8 @@ function ChangedForm({ onClose, date, meal, log }: { onClose: () => void; date: 
   const hasPicks = Object.values(picks).some((q) => q > 0);
 
   const changePick = (f: Food, delta: number) => {
-    const next = { ...picks, [f.id]: Math.max(0, Math.round(((picks[f.id] ?? 0) + delta) * 2) / 2) };
+    const cur = picks[f.id] ?? 0;
+    const next = { ...picks, [f.id]: cur === 0 && delta > 0 ? firstQty(f) : Math.max(0, Math.round((cur + delta) * 2) / 2) };
     if (!next[f.id]) delete next[f.id];
     setPicks(next);
     const t = totalsFromPicks(next);
@@ -250,7 +251,7 @@ function ChangedForm({ onClose, date, meal, log }: { onClose: () => void; date: 
               return (
                 <li key={f.id} className="flex items-center justify-between gap-2 px-3 py-1.5">
                   <div className="min-w-0">
-                    <p className={`text-sm font-semibold truncate ${q ? "text-ink" : ""}`}>{f.unit === "100g" ? `${f.name} (100 g)` : f.name}</p>
+                    <p className={`text-sm font-semibold truncate ${q ? "text-ink" : ""}`}>{f.qtyLabel ? `${f.name} (per 100 g ${f.qtyLabel})` : f.unit === "100g" ? `${f.name} (100 g)` : f.name}</p>
                     <p className="text-[11px] text-muted num">{f.kcal} kcal · {f.protein} g{f.base ? ` + ${f.base.kcal} kcal once (${f.base.note})` : ""}</p>
                   </div>
                   <div className="flex items-center gap-1 shrink-0">

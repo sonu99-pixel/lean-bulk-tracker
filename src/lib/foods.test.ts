@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { describePicks, totalsFromPicks } from "./foods";
+import { describePicks, firstQty, FOODS, totalsFromPicks } from "./foods";
 
 describe("food chart", () => {
   it("sums kcal and protein from picks", () => {
@@ -17,7 +17,11 @@ it("egg curry: eggs scale, gravy and potato are a fixed serving", () => {
   expect(describePicks({ eggcurry: 3 })).toBe("3 eggs in egg curry");
   expect(describePicks({ eggcurry: 1, roti: 2 })).toBe("2 rotis, 1 egg in egg curry");
 });
-it("gravy serving adds a fixed amount on top of meat", () => {
-  expect(totalsFromPicks({ chicken: 1.5, gravy: 1 })).toEqual({ kcal: 248 + 120, protein: 47 + 2 });
-  expect(describePicks({ chicken: 1.5, gravy: 2 })).toBe("150 g chicken, 2 servings curry gravy (onion-tomato, oil)");
+it("meat curries: weight is bone-in meat, gravy is fixed, default portions apply", () => {
+  expect(firstQty(FOODS.find((f) => f.id === "chickencurry")!)).toBe(2.5);
+  expect(firstQty(FOODS.find((f) => f.id === "roti")!)).toBe(1);
+  expect(totalsFromPicks({ chickencurry: 2.5 })).toEqual({ kcal: 200 + 180, protein: 35 + 3 });
+  expect(totalsFromPicks({ muttoncurry: 2 })).toEqual({ kcal: 180 + 200, protein: 28 + 3 });
+  expect(totalsFromPicks({ fishcurry: 2 })).toEqual({ kcal: 160 + 150, protein: 30 + 2 });
+  expect(describePicks({ chickencurry: 2.5, roti: 4 })).toBe("4 rotis, chicken curry (250 g chicken with bone)");
 });
